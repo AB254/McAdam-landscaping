@@ -1,0 +1,253 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("admin")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model HeroSection {
+  id               String   @id @default(cuid())
+  backgroundUrl    String?
+  backgroundType   String   @default("image")
+  label            String   @default("EST. 1979 • FOREST PARK, ILLINOIS")
+  heading          String   @default("Landscapes That Stand The Test of Time")
+  subheading       String   @default("For 47 years, the McAdam family has transformed Chicago's outdoor spaces with designs that endure.")
+  ctaPrimaryText   String   @default("Schedule a Consultation")
+  ctaPrimaryLink   String   @default("#contact")
+  ctaSecondaryText String   @default("View Our Work")
+  ctaSecondaryLink String   @default("#portfolio")
+  showBadge        Boolean  @default(true)
+  badgeText        String   @default("5/5 on Houzz")
+  isVisible        Boolean  @default(true)
+  updatedAt        DateTime @updatedAt
+}
+
+model SocialProofBar {
+  id          String   @id @default(cuid())
+  description String   @default("Trusted by homeowners, businesses, and municipalities across Chicagoland for 47 years")
+  isVisible   Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+}
+
+model StatItem {
+  id        String   @id @default(cuid())
+  number    String
+  label     String
+  icon      String?
+  sortOrder Int      @default(0)
+  isVisible Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+}
+
+model Service {
+  id         String   @id @default(cuid())
+  title      String
+  slug       String   @unique
+  shortDesc  String
+  fullDesc   String?  @db.Text
+  iconName   String?
+  imageUrl   String?
+  bgImageUrl String?
+  features   Json?
+  sortOrder  Int      @default(0)
+  isVisible  Boolean  @default(true)
+  isFeatured Boolean  @default(true)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+}
+
+model AboutSection {
+  id              String   @id @default(cuid())
+  label           String   @default("OUR STORY")
+  heading         String   @default("A Family Legacy, Rooted in Excellence")
+  bodyText        String   @db.Text
+  mainImageUrl    String?
+  overlayImageUrl String?
+  bullets         Json
+  buttonText      String   @default("Learn Our Full Story")
+  buttonLink      String   @default("/about")
+  isVisible       Boolean  @default(true)
+  updatedAt       DateTime @updatedAt
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  category    String
+  location    String?
+  description String?  @db.Text
+  beforeImage String?
+  afterImage  String?
+  images      Json?
+  clientName  String?
+  year        String?
+  isFeatured  Boolean  @default(false)
+  isVisible   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  quote       String   @db.Text
+  clientName  String
+  clientTitle String?
+  location    String?
+  rating      Int      @default(5)
+  source      String?
+  isVisible   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model GardenCenterSection {
+  id         String   @id @default(cuid())
+  heading    String   @default("Visit Our Garden Center")
+  bodyText   String   @db.Text
+  details    String?  @db.Text
+  bgImageUrl String?
+  buttonText String   @default("Plan Your Visit")
+  buttonLink String   @default("/garden-center")
+  isVisible  Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+}
+
+model ServiceArea {
+  id        String  @id @default(cuid())
+  name      String
+  sortOrder Int     @default(0)
+  isVisible Boolean @default(true)
+}
+
+model ServiceAreaSection {
+  id        String   @id @default(cuid())
+  heading   String   @default("Proudly Serving Chicago's Western Suburbs")
+  isVisible Boolean  @default(true)
+  updatedAt DateTime @updatedAt
+}
+
+model CtaBanner {
+  id         String   @id @default(cuid())
+  heading    String   @default("Let's Bring Your Vision to Life")
+  subtext    String   @default("Schedule a free consultation with our design team. We'll visit your property and create a custom plan.")
+  buttonText String   @default("Request Your Free Consultation")
+  buttonLink String   @default("#contact")
+  bgImageUrl String?
+  trustItems Json
+  isVisible  Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+}
+
+model ContactInfo {
+  id                String   @id @default(cuid())
+  address           String   @default("2001 Des Plaines Ave, Forest Park, IL 60130")
+  phone             String   @default("(708) 771-2299")
+  email             String   @default("info@mcadamlandscape.com")
+  businessHours     Json
+  socialLinks       Json
+  mapEmbedUrl       String?
+  notificationEmail String   @default("scott@mcadamlandscape.com")
+  updatedAt         DateTime @updatedAt
+}
+
+model FooterContent {
+  id             String   @id @default(cuid())
+  tagline        String   @default("Transforming Chicago's Outdoor Spaces Since 1979")
+  logoUrl        String?
+  quickLinks     Json
+  copyrightText  String   @default("© 2026 McAdam Landscape Professionals. All rights reserved.")
+  showNewsletter Boolean  @default(true)
+  updatedAt      DateTime @updatedAt
+}
+
+model NavMenu {
+  id        String  @id @default(cuid())
+  label     String
+  url       String
+  sortOrder Int     @default(0)
+  isVisible Boolean @default(true)
+}
+
+model ContactSubmission {
+  id               String   @id @default(cuid())
+  name             String
+  email            String
+  phone            String?
+  serviceInterest  String?
+  propertyType     String?
+  message          String   @db.Text
+  preferredContact String?  @default("email")
+  status           String   @default("new")
+  notes            String?  @db.Text
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model BlogPost {
+  id          String    @id @default(cuid())
+  title       String
+  slug        String    @unique
+  excerpt     String?
+  content     String    @db.Text
+  coverImage  String?
+  category    String?
+  isPublished Boolean   @default(false)
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+}
+
+model MediaFile {
+  id        String   @id @default(cuid())
+  fileName  String
+  fileUrl   String
+  fileType  String
+  fileSize  Int?
+  altText   String?
+  category  String?
+  createdAt DateTime @default(now())
+}
+
+model SeoSettings {
+  id         String   @id @default(cuid())
+  page       String   @unique
+  metaTitle  String?
+  metaDesc   String?  @db.Text
+  ogImageUrl String?
+  updatedAt  DateTime @updatedAt
+}
+
+model GeneralSettings {
+  id             String   @id @default(cuid())
+  siteName       String   @default("McAdam Landscape Professionals")
+  siteTagline    String   @default("Transforming Chicago's Outdoor Spaces Since 1979")
+  logoUrl        String?
+  faviconUrl     String?
+  analyticsId    String?
+  primaryColor   String   @default("#1a3c0a")
+  secondaryColor String   @default("#5c4a2a")
+  accentColor    String   @default("#c5a55a")
+  updatedAt      DateTime @updatedAt
+}

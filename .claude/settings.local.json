@@ -1,0 +1,38 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --yes)",
+      "Bash(npx create-next-app@latest mcadam-site --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --yes)",
+      "Bash(xcopy \"mcadam-site\\\\*\" \".\" /E /H /Y /Q)",
+      "Bash(rmdir /S /Q mcadam-site)",
+      "Bash(npm install *)",
+      "Bash(npx next *)",
+      "Bash(node -e \"const l = require\\('lucide-react'\\); console.log\\(Object.keys\\(l\\).filter\\(k => k.toLowerCase\\(\\).includes\\('facebook'\\) || k.toLowerCase\\(\\).includes\\('instagram'\\) || k.toLowerCase\\(\\).includes\\('linkedin'\\)\\).join\\(', '\\)\\)\")",
+      "Bash(node -e \"import\\('lucide-react'\\).then\\(l => { const keys = Object.keys\\(l\\); console.log\\(keys.filter\\(k => /facebook|instagram|linkedin|globe|external|share/i.test\\(k\\)\\).join\\(', '\\)\\); }\\)\")",
+      "PowerShell(Invoke-RestMethod -Uri \"http://localhost:3000/api/sections/services\" -Method GET | ConvertTo-Json -Depth 5)",
+      "WebSearch",
+      "PowerShell(New-Item *)",
+      "PowerShell(Get-ChildItem \"D:\\\\McAdam landscaping\\\\public\\\\images\\\\services\" | Select-Object Name, @{N='SizeKB';E={[math]::Round\\($_.Length/1KB\\)}} | Format-Table)",
+      "PowerShell(Select-String -Path \"C:\\\\Users\\\\abdul\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\D--McAdam-landscaping\\\\4d1dbc83-fc24-4a3c-881d-1017a27496f5\\\\tasks\\\\b81hgph2u.output\" -Pattern \"Compiled|error|Error|GET /about|GET /portfolio\" | Select-Object -Last 20 | ForEach-Object { $_.Line })",
+      "PowerShell(Out-Null *)",
+      "WebFetch(domain:pixabay.com)",
+      "WebFetch(domain:coverr.co)",
+      "PowerShell(Get-Item \"D:\\\\McAdam landscaping\\\\public\\\\images\\\\hero\\\\hero-bg.mp4\" | Select-Object Name, @{N='SizeMB';E={[math]::Round\\($_.Length/1MB,1\\)}})",
+      "PowerShell(Get-Item *)",
+      "PowerShell(Select-String -Path \"C:\\\\Users\\\\abdul\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\D--McAdam-landscaping\\\\4d1dbc83-fc24-4a3c-881d-1017a27496f5\\\\tasks\\\\b81hgph2u.output\" -Pattern \"services/page.tsx\" | Select-Object -Last 5 | ForEach-Object { $_.Line })",
+      "PowerShell(Select-String -Path \"C:\\\\Users\\\\abdul\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\D--McAdam-landscaping\\\\4d1dbc83-fc24-4a3c-881d-1017a27496f5\\\\tasks\\\\b81hgph2u.output\" -Pattern \"Compiled\" | Select-Object -Last 5 | ForEach-Object { $_.Line })",
+      "PowerShell($r = Invoke-WebRequest -Uri \"http://localhost:3000/services\" -UseBasicParsing -ErrorAction Stop; Write-Output \"Status: $\\($r.StatusCode\\), Length: $\\($r.Content.Length\\)\")",
+      "PowerShell(Select-String -Path \"C:\\\\Users\\\\abdul\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\D--McAdam-landscaping\\\\4d1dbc83-fc24-4a3c-881d-1017a27496f5\\\\tasks\\\\b81hgph2u.output\" -Pattern \"Compiled|error\" | Select-Object -Last 8 | ForEach-Object { $_.Line })",
+      "PowerShell(Get-ChildItem \"D:\\\\McAdam landscaping\\\\public\\\\images\" -Recurse -File | Select-Object @{N='Path';E={$_.FullName.Replace\\('D:\\\\McAdam landscaping\\\\public\\\\images\\\\',''\\)}} | Format-Table -AutoSize)",
+      "Bash(curl *)",
+      "Bash(copy *)",
+      "PowerShell(Stop-Process *)",
+      "PowerShell(Get-NetTCPConnection *)",
+      "Bash(Get-ChildItem -Path \"D:\\\\McAdam landscaping\" -Recurse -Directory -ErrorAction SilentlyContinue)",
+      "Bash(Select-Object -First 20)",
+      "Bash(Format-Table FullName)",
+      "Bash(git init *)",
+      "Bash(git add *)"
+    ]
+  }
+}
