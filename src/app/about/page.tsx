@@ -256,7 +256,7 @@ export default function AboutPage() {
       </section>
 
       {/* Story with parallax image */}
-      <section className="py-20 md:py-28 bg-cream">
+      <section className="py-20 md:py-28 bg-cream overflow-hidden">
         <div ref={storyRef} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <motion.div
@@ -282,7 +282,7 @@ export default function AboutPage() {
                 initial={{ opacity: 0, scale: 0, rotate: -10 }}
                 animate={storyInView ? { opacity: 1, scale: 1, rotate: 0 } : {}}
                 transition={{ delay: 0.5, type: 'spring', stiffness: 200 }}
-                className="absolute -bottom-6 -right-6 md:bottom-8 md:-right-4 bg-sage text-white rounded-2xl p-5 shadow-xl"
+                className="absolute -bottom-6 right-2 md:bottom-8 md:-right-4 bg-sage text-white rounded-2xl p-5 shadow-xl"
               >
                 <Leaf className="h-6 w-6 mb-1" />
                 <p className="font-display text-xl font-bold">Since</p>
@@ -347,7 +347,7 @@ export default function AboutPage() {
       </section>
 
       {/* Meet Our Team */}
-      <section className="py-20 md:py-28 bg-white overflow-hidden">
+      <section className="relative py-20 md:py-28 bg-white overflow-hidden">
         <div ref={teamRef} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
