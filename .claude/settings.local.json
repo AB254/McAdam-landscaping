@@ -73,7 +73,12 @@
       "Bash(Select-Object -First 50)",
       "WebFetch(domain:localhost)",
       "Bash(git push *)",
-      "Bash(where vercel *)"
+      "Bash(where vercel *)",
+      "Bash(vercel link *)",
+      "Bash(vercel --prod)",
+      "Bash(grep -v \"^$\")",
+      "Bash(node *)",
+      "Bash(vercel env *)"
     ]
   }
 }
