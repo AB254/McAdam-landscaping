@@ -179,7 +179,7 @@ export default function AboutPage() {
   })()
 
   return (
-    <main>
+    <main className="overflow-x-hidden">
       <Navbar />
 
       {/* Hero */}
@@ -372,7 +372,7 @@ export default function AboutPage() {
             initial={{ opacity: 0, scale: 0.8 }}
             animate={teamInView ? { opacity: 0.04, scale: 1 } : {}}
             transition={{ duration: 1 }}
-            className="absolute left-1/2 -translate-x-1/2 pointer-events-none w-[500px] h-[300px] -mt-8"
+            className="absolute left-1/2 -translate-x-1/2 pointer-events-none w-full max-w-[500px] h-[300px] -mt-8"
           >
             <Image
               src="/images/mcadam-logo.png"

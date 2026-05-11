@@ -23,7 +23,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="h-full antialiased scroll-smooth overflow-x-hidden">
       <body className="min-h-full flex flex-col font-body text-charcoal bg-white overflow-x-hidden">
-        {children}
+        <div className="w-full overflow-x-hidden">
+          {children}
+        </div>
       </body>
     </html>
   )

@@ -44,6 +44,11 @@
   --font-label: 'Space Grotesk', sans-serif;
 }
 
+html, body {
+  overflow-x: hidden;
+  width: 100%;
+}
+
 body {
   font-family: var(--font-body);
   color: var(--charcoal);
