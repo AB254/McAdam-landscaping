@@ -76,7 +76,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, letterSpacing: '0.5em' }}
           animate={{ opacity: 1, letterSpacing: '0.25em' }}
           transition={{ duration: 1, delay: 0.3 }}
-          className="mb-6 font-label text-xs font-medium text-sage/90 uppercase"
+          className="mb-6 font-label text-xs font-medium text-white/90 uppercase"
         >
           {data.label}
         </motion.p>

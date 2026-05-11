@@ -1,8 +1,9 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Leaf, ExternalLink } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 const DEFAULT_DATA = {
   tagline: 'Transforming outdoor spaces across Chicago\'s western suburbs since 1979.',
@@ -70,7 +71,18 @@ export default function Footer() {
   useEffect(() => {
     fetch('/api/sections/footer')
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d) setData({ ...DEFAULT_DATA, ...d }) })
+      .then((d) => {
+        if (d) {
+          const quickLinks = d.quickLinks
+            ? d.quickLinks.map((l: any) => ({ label: l.label, href: l.href || l.url || '#' }))
+            : DEFAULT_DATA.quickLinks
+          setData({
+            ...DEFAULT_DATA,
+            ...d,
+            quickLinks,
+          })
+        }
+      })
       .catch(() => {})
   }, [])
 
@@ -88,11 +100,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Column 1: Logo + tagline + social */}
           <div>
-            <Link href="/" className="flex items-center gap-2 mb-4">
-              <Leaf className="h-6 w-6 text-sage" />
-              <span className="font-display text-xl font-bold text-white">
-                McAdam
-              </span>
+            <Link href="/" className="inline-block mb-4">
+              <Image
+                src="/images/mcadam-logo.png"
+                alt="McAdam Landscape Professionals"
+                width={160}
+                height={53}
+                className="h-11 w-auto brightness-0 invert"
+              />
             </Link>
             <p className="text-white/60 text-sm leading-relaxed mb-6">
               {data.tagline}
@@ -209,13 +224,13 @@ export default function Footer() {
           </p>
           <div className="flex gap-6">
             <a
-              href="#"
+              href="/privacy"
               className="text-white/40 text-xs hover:text-white/70 transition-colors"
             >
               Privacy Policy
             </a>
             <a
-              href="#"
+              href="/terms"
               className="text-white/40 text-xs hover:text-white/70 transition-colors"
             >
               Terms of Service

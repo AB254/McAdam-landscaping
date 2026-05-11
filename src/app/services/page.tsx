@@ -98,7 +98,17 @@ export default function ServicesPage() {
     fetch('/api/sections/services')
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (Array.isArray(data) && data.length > 0) setServices(data)
+        if (Array.isArray(data) && data.length > 0) {
+          const merged = data.map((svc: Service) => {
+            const fallback = DEFAULT_SERVICES.find(ds => ds.slug === svc.slug)
+            return {
+              ...svc,
+              imageUrl: svc.imageUrl || fallback?.imageUrl || null,
+              iconName: svc.iconName || fallback?.iconName || 'Home',
+            }
+          })
+          setServices(merged)
+        }
       })
       .catch(() => {})
       .finally(() => setLoading(false))
