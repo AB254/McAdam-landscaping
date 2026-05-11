@@ -14,6 +14,8 @@ import {
   CheckCircle,
   Send,
   Loader2,
+  Briefcase,
+  MessageSquare,
 } from 'lucide-react'
 import Image from 'next/image'
 import Navbar from '@/components/public/Navbar'
@@ -55,11 +57,31 @@ const DEFAULT_DATA = {
   ],
 }
 
+const DEPARTMENTS = [
+  'Maintenance',
+  'Garden Center',
+  'Construction',
+  'Office',
+  'Snow Removal — Shovel',
+  'Snow Removal — Plow Driver',
+  'Snow Removal — Laborer',
+  'Snow Removal — Salt Driver',
+]
+
 export default function ContactPage() {
   const [data, setData] = useState(DEFAULT_DATA)
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
+  const [activeTab, setActiveTab] = useState<'contact' | 'careers'>('contact')
+  const [careerSubmitted, setCareerSubmitted] = useState(false)
+  const [careerSubmitting, setCareerSubmitting] = useState(false)
+  const [careerError, setCareerError] = useState('')
+  const [careerForm, setCareerForm] = useState({
+    firstName: '', lastName: '', email: '', phone: '', address: '', city: '', state: '', zipCode: '',
+    departments: [] as string[], hasDriversLicense: false, hasCDL: false, liftCapacity: '',
+    languages: '', previousExperience: '', otherSkills: '', availability: '',
+  })
   const { ref: heroRef, inView: heroInView } = useInView({ triggerOnce: true, threshold: 0.1 })
   const { ref: formRef, inView: formInView } = useInView({ triggerOnce: true, threshold: 0.1 })
 
@@ -99,10 +121,48 @@ export default function ContactPage() {
     }
   }
 
+  const handleCareerSubmit = async (e: React.FormEvent) => {
+    e.preventDefault()
+    if (!careerForm.firstName || !careerForm.lastName || !careerForm.email || !careerForm.phone) {
+      setCareerError('Please fill in all required fields.')
+      return
+    }
+    if (careerForm.departments.length === 0) {
+      setCareerError('Please select at least one department.')
+      return
+    }
+    setCareerSubmitting(true)
+    setCareerError('')
+    try {
+      const res = await fetch('/api/careers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(careerForm),
+      })
+      if (!res.ok) throw new Error()
+      setCareerSubmitted(true)
+    } catch {
+      setCareerError('Something went wrong. Please try again or call us directly.')
+    } finally {
+      setCareerSubmitting(false)
+    }
+  }
+
+  const toggleDept = (dept: string) => {
+    setCareerForm(prev => ({
+      ...prev,
+      departments: prev.departments.includes(dept)
+        ? prev.departments.filter(d => d !== dept)
+        : [...prev.departments, dept],
+    }))
+  }
+
   const inputClass = (hasError: boolean) =>
     `w-full rounded-lg border ${
       hasError ? 'border-red-400' : 'border-pebble'
     } bg-white px-4 py-3 text-sm font-body text-charcoal placeholder:text-stone/50 focus:outline-none focus:ring-2 focus:ring-sage/40 focus:border-sage transition-all`
+
+  const careerInputClass = 'w-full rounded-lg border border-pebble bg-white px-4 py-3 text-sm font-body text-charcoal placeholder:text-stone/50 focus:outline-none focus:ring-2 focus:ring-sage/40 focus:border-sage transition-all'
 
   return (
     <main>
@@ -150,6 +210,30 @@ export default function ContactPage() {
         </div>
       </section>
 
+      {/* Tab Switcher */}
+      <section className="bg-cream pt-12 pb-0">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex gap-2 justify-center">
+            <button
+              onClick={() => setActiveTab('contact')}
+              className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-label font-semibold transition-all cursor-pointer ${
+                activeTab === 'contact' ? 'bg-forest text-white shadow-lg' : 'bg-white text-graphite hover:bg-gray-50 border border-pebble'
+              }`}
+            >
+              <MessageSquare className="h-4 w-4" /> Contact Us
+            </button>
+            <button
+              onClick={() => setActiveTab('careers')}
+              className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-label font-semibold transition-all cursor-pointer ${
+                activeTab === 'careers' ? 'bg-forest text-white shadow-lg' : 'bg-white text-graphite hover:bg-gray-50 border border-pebble'
+              }`}
+            >
+              <Briefcase className="h-4 w-4" /> Careers &amp; Employment
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* Form & Info */}
       <section className="py-16 md:py-24 bg-cream">
         <div ref={formRef} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -161,7 +245,128 @@ export default function ContactPage() {
               transition={{ duration: 0.6 }}
               className="lg:col-span-3"
             >
-              {submitted ? (
+              {activeTab === 'careers' ? (
+                careerSubmitted ? (
+                  <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="rounded-2xl bg-white p-12 shadow-sm text-center">
+                    <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', delay: 0.2 }}>
+                      <CheckCircle className="mx-auto h-16 w-16 text-sage mb-4" />
+                    </motion.div>
+                    <h3 className="font-display text-2xl font-bold text-charcoal mb-2">Application Received!</h3>
+                    <p className="text-stone">Thank you for your interest in joining the McAdam team. We&apos;ll review your application and contact you soon.</p>
+                  </motion.div>
+                ) : (
+                  <form onSubmit={handleCareerSubmit} className="rounded-2xl bg-white p-8 md:p-10 shadow-sm space-y-5">
+                    <div className="flex items-center gap-3 mb-2">
+                      <Briefcase className="h-6 w-6 text-forest" />
+                      <h2 className="font-display text-xl font-bold text-charcoal">Employment Application</h2>
+                    </div>
+                    <p className="text-sm text-stone">Join one of Chicago&apos;s most trusted landscape companies. Fill out the form below to apply.</p>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">First Name *</label>
+                        <input value={careerForm.firstName} onChange={e => setCareerForm(p => ({ ...p, firstName: e.target.value }))} placeholder="First name" className={careerInputClass} />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">Last Name *</label>
+                        <input value={careerForm.lastName} onChange={e => setCareerForm(p => ({ ...p, lastName: e.target.value }))} placeholder="Last name" className={careerInputClass} />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">Email *</label>
+                        <input type="email" value={careerForm.email} onChange={e => setCareerForm(p => ({ ...p, email: e.target.value }))} placeholder="you@email.com" className={careerInputClass} />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">Phone *</label>
+                        <input type="tel" value={careerForm.phone} onChange={e => setCareerForm(p => ({ ...p, phone: e.target.value }))} placeholder="(708) 555-1234" className={careerInputClass} />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                      <div className="col-span-2">
+                        <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">Address</label>
+                        <input value={careerForm.address} onChange={e => setCareerForm(p => ({ ...p, address: e.target.value }))} placeholder="Street address" className={careerInputClass} />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">City</label>
+                        <input value={careerForm.city} onChange={e => setCareerForm(p => ({ ...p, city: e.target.value }))} placeholder="City" className={careerInputClass} />
+                      </div>
+                      <div className="grid grid-cols-2 gap-2">
+                        <div>
+                          <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">State</label>
+                          <input value={careerForm.state} onChange={e => setCareerForm(p => ({ ...p, state: e.target.value }))} placeholder="IL" className={careerInputClass} />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">Zip</label>
+                          <input value={careerForm.zipCode} onChange={e => setCareerForm(p => ({ ...p, zipCode: e.target.value }))} placeholder="60130" className={careerInputClass} />
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-label font-semibold text-graphite mb-2 uppercase tracking-wider">Department(s) of Interest *</label>
+                      <div className="flex flex-wrap gap-2">
+                        {DEPARTMENTS.map(dept => (
+                          <button key={dept} type="button" onClick={() => toggleDept(dept)} className={`rounded-full px-4 py-2 text-sm font-label font-medium transition-all cursor-pointer ${careerForm.departments.includes(dept) ? 'bg-forest text-white' : 'bg-gray-100 text-graphite hover:bg-gray-200 border border-pebble'}`}>
+                            {dept}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                      <div>
+                        <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">Lift Capacity</label>
+                        <select value={careerForm.liftCapacity} onChange={e => setCareerForm(p => ({ ...p, liftCapacity: e.target.value }))} className={careerInputClass}>
+                          <option value="">Select</option>
+                          <option value="10 lbs">Up to 10 lbs</option>
+                          <option value="25 lbs">Up to 25 lbs</option>
+                          <option value="50 lbs">Up to 50 lbs</option>
+                          <option value="100 lbs">Up to 100 lbs</option>
+                        </select>
+                      </div>
+                      <div className="flex items-end gap-6">
+                        <label className="flex items-center gap-2 cursor-pointer">
+                          <input type="checkbox" checked={careerForm.hasDriversLicense} onChange={e => setCareerForm(p => ({ ...p, hasDriversLicense: e.target.checked }))} className="h-4 w-4 rounded border-pebble text-forest focus:ring-sage" />
+                          <span className="text-sm font-label text-graphite">Driver&apos;s License</span>
+                        </label>
+                        <label className="flex items-center gap-2 cursor-pointer">
+                          <input type="checkbox" checked={careerForm.hasCDL} onChange={e => setCareerForm(p => ({ ...p, hasCDL: e.target.checked }))} className="h-4 w-4 rounded border-pebble text-forest focus:ring-sage" />
+                          <span className="text-sm font-label text-graphite">CDL</span>
+                        </label>
+                      </div>
+                      <div>
+                        <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">Languages</label>
+                        <input value={careerForm.languages} onChange={e => setCareerForm(p => ({ ...p, languages: e.target.value }))} placeholder="English, Spanish..." className={careerInputClass} />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">Previous Experience</label>
+                      <textarea rows={3} value={careerForm.previousExperience} onChange={e => setCareerForm(p => ({ ...p, previousExperience: e.target.value }))} placeholder="Previous employers, positions, and dates..." className={careerInputClass} />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">Other Skills</label>
+                      <textarea rows={2} value={careerForm.otherSkills} onChange={e => setCareerForm(p => ({ ...p, otherSkills: e.target.value }))} placeholder="Equipment operation, certifications, etc." className={careerInputClass} />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-label font-semibold text-graphite mb-1.5 uppercase tracking-wider">Availability</label>
+                      <input value={careerForm.availability} onChange={e => setCareerForm(p => ({ ...p, availability: e.target.value }))} placeholder="e.g. Mon-Fri 7am-4pm, weekends available" className={careerInputClass} />
+                    </div>
+
+                    {careerError && <p className="text-sm text-red-500 bg-red-50 rounded-lg p-3">{careerError}</p>}
+
+                    <button type="submit" disabled={careerSubmitting} className="w-full flex items-center justify-center gap-2 rounded-lg bg-forest px-6 py-3.5 text-sm font-label font-semibold text-white hover:bg-pine disabled:opacity-60 transition-colors btn-shimmer cursor-pointer">
+                      <span className="btn-shimmer-overlay" />
+                      {careerSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" /> Submitting...</> : <><Briefcase className="h-4 w-4" /> Submit Application</>}
+                    </button>
+                  </form>
+                )
+              ) : submitted ? (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.9 }}
                   animate={{ opacity: 1, scale: 1 }}

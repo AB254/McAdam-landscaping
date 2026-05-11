@@ -19,7 +19,7 @@ const DEFAULT_DATA = {
   body: 'Founded in 1979 by brothers Scott and Rob McAdam in Forest Park, Illinois, McAdam Landscape Professionals has grown from a small family operation into one of the western suburbs’ most trusted landscape companies. For over four decades, we’ve been dedicated to creating outdoor spaces that bring lasting value and beauty to our community.',
   bodySecondary:
     'Our commitment to quality craftsmanship, sustainable practices, and genuine customer relationships has made us a cornerstone of the communities we serve.',
-  bullets: DEFAULT_BULLETS,
+  bullets: DEFAULT_BULLETS as (string | { icon: string; text: string })[],
   ctaText: 'Learn Our Full Story',
   ctaHref: '/about',
 }
@@ -31,7 +31,18 @@ export default function AboutSection() {
   useEffect(() => {
     fetch('/api/sections/about')
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d) setData({ ...DEFAULT_DATA, ...d }) })
+      .then((d) => {
+        if (d) {
+          setData({
+            ...DEFAULT_DATA,
+            ...d,
+            body: d.bodyText || d.body || DEFAULT_DATA.body,
+            bullets: d.bullets || DEFAULT_DATA.bullets,
+            ctaText: d.buttonText || d.ctaText || DEFAULT_DATA.ctaText,
+            ctaHref: d.buttonLink || d.ctaHref || DEFAULT_DATA.ctaHref,
+          })
+        }
+      })
       .catch(() => {})
   }, [])
 
@@ -81,20 +92,23 @@ export default function AboutSection() {
 
           {/* Bullets */}
           <ul className="space-y-3 mb-8">
-            {data.bullets.map((item, i) => (
-              <motion.li
-                key={item}
-                initial={{ opacity: 0, x: 20 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ duration: 0.4, delay: 0.4 + i * 0.1 }}
-                className="flex items-center gap-3"
-              >
-                <CheckCircle className="h-5 w-5 text-sage flex-shrink-0" />
-                <span className="font-label font-medium text-charcoal">
-                  {item}
-                </span>
-              </motion.li>
-            ))}
+            {data.bullets.map((item, i) => {
+              const text = typeof item === 'string' ? item : (item as any).text
+              return (
+                <motion.li
+                  key={text}
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={inView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.4, delay: 0.4 + i * 0.1 }}
+                  className="flex items-center gap-3"
+                >
+                  <CheckCircle className="h-5 w-5 text-sage flex-shrink-0" />
+                  <span className="font-label font-medium text-charcoal">
+                    {text}
+                  </span>
+                </motion.li>
+              )
+            })}
           </ul>
 
           <Link

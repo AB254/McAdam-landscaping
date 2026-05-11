@@ -122,3 +122,18 @@ export type SeoSettings = Prisma.SeoSettingsModel
  * 
  */
 export type GeneralSettings = Prisma.GeneralSettingsModel
+/**
+ * Model CareerApplication
+ * 
+ */
+export type CareerApplication = Prisma.CareerApplicationModel
+/**
+ * Model NewsPost
+ * 
+ */
+export type NewsPost = Prisma.NewsPostModel
+/**
+ * Model NewsComment
+ * 
+ */
+export type NewsComment = Prisma.NewsCommentModel

@@ -127,14 +127,17 @@ export default function ServicesSection() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (Array.isArray(d)) {
-          const mapped: ServiceCard[] = d.map((svc: ServiceFromAPI, i: number) => ({
-            icon: svc.iconName || 'Home',
-            title: svc.title,
-            description: svc.shortDesc,
-            gradient: GRADIENTS[i % GRADIENTS.length],
-            slug: svc.slug,
-            imageUrl: svc.imageUrl,
-          }))
+          const mapped: ServiceCard[] = d.map((svc: ServiceFromAPI, i: number) => {
+            const fallback = DEFAULT_SERVICES.find(ds => ds.slug === svc.slug)
+            return {
+              icon: svc.iconName || 'Home',
+              title: svc.title,
+              description: svc.shortDesc,
+              gradient: GRADIENTS[i % GRADIENTS.length],
+              slug: svc.slug,
+              imageUrl: svc.imageUrl || fallback?.imageUrl || null,
+            }
+          })
           setData((prev) => ({ ...prev, services: mapped }))
         } else if (d) {
           setData({ ...DEFAULT_DATA, ...d })

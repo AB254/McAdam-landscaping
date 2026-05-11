@@ -29,6 +29,8 @@ import {
   X,
   Trees,
   ChevronRight,
+  Briefcase,
+  Newspaper,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 
@@ -40,25 +42,28 @@ interface NavItem {
   label: string
   href: string
   icon: LucideIcon
+  roles?: string[]
 }
 
 const navItems: NavItem[] = [
   { label: 'Dashboard', href: '/admin', icon: LayoutDashboard },
-  { label: 'Hero Section', href: '/admin/hero', icon: Image },
-  { label: 'Social Proof', href: '/admin/social-proof', icon: BarChart3 },
-  { label: 'Services', href: '/admin/services', icon: Wrench },
-  { label: 'About', href: '/admin/about', icon: BookOpen },
-  { label: 'Portfolio', href: '/admin/portfolio', icon: FolderOpen },
+  { label: 'Hero Section', href: '/admin/hero', icon: Image, roles: ['admin'] },
+  { label: 'Social Proof', href: '/admin/social-proof', icon: BarChart3, roles: ['admin'] },
+  { label: 'Services', href: '/admin/services', icon: Wrench, roles: ['admin'] },
+  { label: 'About', href: '/admin/about', icon: BookOpen, roles: ['admin'] },
+  { label: 'Portfolio', href: '/admin/portfolio', icon: FolderOpen, roles: ['admin'] },
   { label: 'Testimonials', href: '/admin/testimonials', icon: MessageSquare },
-  { label: 'Garden Center', href: '/admin/garden-center', icon: Flower2 },
-  { label: 'Service Areas', href: '/admin/service-areas', icon: MapPin },
-  { label: 'CTA Banner', href: '/admin/cta-banner', icon: Megaphone },
+  { label: 'Garden Center', href: '/admin/garden-center', icon: Flower2, roles: ['admin'] },
+  { label: 'Service Areas', href: '/admin/service-areas', icon: MapPin, roles: ['admin'] },
+  { label: 'CTA Banner', href: '/admin/cta-banner', icon: Megaphone, roles: ['admin'] },
   { label: 'Contact Info', href: '/admin/contact-info', icon: Phone },
-  { label: 'Footer', href: '/admin/footer', icon: PanelBottom },
+  { label: 'Footer', href: '/admin/footer', icon: PanelBottom, roles: ['admin'] },
   { label: 'Submissions', href: '/admin/submissions', icon: Inbox },
-  { label: 'Blog', href: '/admin/blog', icon: FileText },
-  { label: 'Media', href: '/admin/media', icon: ImageIcon },
-  { label: 'SEO', href: '/admin/seo', icon: Search },
+  { label: 'Careers', href: '/admin/careers', icon: Briefcase },
+  { label: 'News', href: '/admin/news', icon: Newspaper },
+  { label: 'Blog', href: '/admin/blog', icon: FileText, roles: ['admin'] },
+  { label: 'Media', href: '/admin/media', icon: ImageIcon, roles: ['admin'] },
+  { label: 'SEO', href: '/admin/seo', icon: Search, roles: ['admin'] },
   { label: 'Settings', href: '/admin/settings', icon: Settings },
 ]
 
@@ -74,6 +79,31 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
   // Don't show layout on login page
   if (pathname === '/admin/login') {
     return <>{children}</>
+  }
+
+  const userRole = (session?.user as any)?.role || 'staff'
+  const adminOnlyPrefixes = navItems
+    .filter((item) => item.roles && !item.roles.includes(userRole))
+    .map((item) => item.href)
+
+  const isRestrictedRoute = adminOnlyPrefixes.some(
+    (prefix) => pathname === prefix || pathname.startsWith(prefix + '/')
+  )
+
+  if (isRestrictedRoute) {
+    return (
+      <div className="flex h-screen overflow-hidden bg-gray-50">
+        <div className="flex flex-1 items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-gray-800 mb-2">Access Denied</h1>
+            <p className="text-gray-500 mb-4">You don&apos;t have permission to view this page.</p>
+            <Link href="/admin" className="text-[#1a3c0a] hover:underline font-medium">
+              Back to Dashboard
+            </Link>
+          </div>
+        </div>
+      </div>
+    )
   }
 
   const isActive = (href: string) => {
@@ -120,7 +150,13 @@ function AdminLayoutInner({ children }: { children: React.ReactNode }) {
 
         {/* Nav */}
         <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-0.5 scrollbar-thin">
-          {navItems.map((item) => {
+          {navItems
+            .filter((item) => {
+              if (!item.roles) return true
+              const userRole = (session?.user as any)?.role || 'staff'
+              return item.roles.includes(userRole)
+            })
+            .map((item) => {
             const active = isActive(item.href)
             const Icon = item.icon
             return (

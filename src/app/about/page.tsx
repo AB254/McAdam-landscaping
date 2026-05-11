@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
 import {
   CheckCircle,
@@ -11,6 +11,7 @@ import {
   ShieldCheck,
   Phone,
   Leaf,
+  Play,
 } from 'lucide-react'
 import Image from 'next/image'
 import Navbar from '@/components/public/Navbar'
@@ -63,12 +64,104 @@ const HIGHLIGHTS = [
   '5,000+ Projects Completed',
 ]
 
+interface TeamMember {
+  name: string
+  role: string
+  image: string
+  tier: 'leadership' | 'management' | 'team'
+}
+
+const TEAM_LEADERSHIP: TeamMember[] = [
+  { name: 'Scott McAdam', role: 'Chief Executive Officer', image: '/images/team/scott-mcadam.jpg', tier: 'leadership' },
+  { name: 'Scott McAdam Jr.', role: 'President', image: '/images/team/scott-mcadam-jr.jpg', tier: 'leadership' },
+  { name: 'Rob McAdam', role: 'Vice President', image: '/images/team/rob-mcadam.jpg', tier: 'leadership' },
+]
+
+const TEAM_MANAGEMENT: TeamMember[] = [
+  { name: 'Jennifer McAdam', role: 'HR & Administrative Manager', image: '/images/team/jennifer-mcadam.jpg', tier: 'management' },
+  { name: 'Greg Johnston', role: 'Construction Manager', image: '/images/team/greg-johnston.jpg', tier: 'management' },
+  { name: 'Jeff Levin', role: 'Construction Operations Manager', image: '/images/team/jeff-levin.jpg', tier: 'management' },
+  { name: 'Patrick Sheahan', role: 'Operations Manager, Maintenance', image: '/images/team/patrick-sheahan.jpg', tier: 'management' },
+  { name: 'Lena Carl', role: 'Office Manager', image: '/images/team/lena-carl.jpg', tier: 'management' },
+  { name: 'Rick Repenning', role: 'Commercial Business Development', image: '/images/team/rick-repenning.jpg', tier: 'management' },
+]
+
+const TEAM_MEMBERS: TeamMember[] = [
+  { name: 'Maryann Caprio-Ward', role: 'Account Manager & Seasonal Color', image: '/images/team/maryann-ward.jpg', tier: 'team' },
+  { name: 'Tina Velasco', role: 'Landscape Designer', image: '/images/team/tina-velasco.jpg', tier: 'team' },
+  { name: 'Sarah Thompson', role: 'Landscape Designer', image: '/images/team/sarah-thompson.jpg', tier: 'team' },
+  { name: 'Joe King', role: 'Residential Client Representative', image: '/images/team/joe-king.jpg', tier: 'team' },
+  { name: 'Jennifer Alcala', role: 'Receptionist', image: '/images/team/jennifer-alcala.jpg', tier: 'team' },
+  { name: 'Steve Gigante', role: 'Nursery Manager', image: '/images/team/steve-gigante.jpg', tier: 'team' },
+  { name: 'Anthony Harris', role: 'Yard Manager', image: '/images/team/anthony-harris.jpg', tier: 'team' },
+  { name: 'Dolf Jurina', role: 'Mechanic', image: '/images/team/dolf-jurina.jpg', tier: 'team' },
+  { name: 'Randy Nicholson', role: 'Facility Maintenance Manager', image: '/images/team/randy-nicholson.jpg', tier: 'team' },
+]
+
+const FILTER_TABS = ['All', 'Leadership', 'Management', 'Team'] as const
+
+function TeamCard({ member, index, inView }: { member: TeamMember; index: number; inView: boolean }) {
+  const isLeadership = member.tier === 'leadership'
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 50, scale: 0.9 }}
+      animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
+      transition={{ delay: index * 0.06, duration: 0.5, type: 'spring', stiffness: 120 }}
+      whileHover={{ y: -8 }}
+      className="group relative"
+    >
+      <div className={`relative overflow-hidden rounded-2xl bg-white shadow-sm border border-gray-100 hover:shadow-xl transition-shadow duration-300 ${isLeadership ? 'ring-2 ring-[#c5a55a]/30' : ''}`}>
+        <div className="relative aspect-[3/4] overflow-hidden">
+          <Image
+            src={member.image}
+            alt={member.name}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover object-top transition-transform duration-700 group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <motion.div
+            initial={false}
+            className="absolute bottom-0 left-0 right-0 p-5 translate-y-full group-hover:translate-y-0 transition-transform duration-300"
+          >
+            <p className="text-white/80 text-xs font-label">{member.role}</p>
+          </motion.div>
+          {isLeadership && (
+            <div className="absolute top-3 right-3">
+              <motion.div
+                initial={{ scale: 0, rotate: -45 }}
+                animate={inView ? { scale: 1, rotate: 0 } : {}}
+                transition={{ delay: 0.3 + index * 0.1, type: 'spring', stiffness: 200 }}
+                className="bg-[#c5a55a] text-white text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded-full shadow-lg"
+              >
+                Leadership
+              </motion.div>
+            </div>
+          )}
+        </div>
+        <div className="p-4 text-center">
+          <h3 className="font-display text-base font-bold text-charcoal">
+            {member.name}
+          </h3>
+          <p className="text-stone text-xs font-label mt-0.5">{member.role}</p>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
 export default function AboutPage() {
   const { ref: heroRef, inView: heroInView } = useInView({ triggerOnce: true, threshold: 0.1 })
   const { ref: storyRef, inView: storyInView } = useInView({ triggerOnce: true, threshold: 0.1 })
   const { ref: valuesRef, inView: valuesInView } = useInView({ triggerOnce: true, threshold: 0.05 })
   const { ref: timelineRef, inView: timelineInView } = useInView({ triggerOnce: true, threshold: 0.05 })
   const { ref: statsRef, inView: statsInView } = useInView({ triggerOnce: true, threshold: 0.2 })
+  const { ref: teamRef, inView: teamInView } = useInView({ triggerOnce: true, threshold: 0.05 })
+  const { ref: videoRef, inView: videoInView } = useInView({ triggerOnce: true, threshold: 0.2 })
+
+  const [activeFilter, setActiveFilter] = useState<typeof FILTER_TABS[number]>('All')
+  const [videoPlaying, setVideoPlaying] = useState(false)
 
   const parallaxRef = useRef(null)
   const { scrollYProgress } = useScroll({
@@ -76,6 +169,14 @@ export default function AboutPage() {
     offset: ['start end', 'end start'],
   })
   const parallaxY = useTransform(scrollYProgress, [0, 1], [0, -60])
+
+  const filteredTeam = (() => {
+    const all = [...TEAM_LEADERSHIP, ...TEAM_MANAGEMENT, ...TEAM_MEMBERS]
+    if (activeFilter === 'All') return all
+    if (activeFilter === 'Leadership') return TEAM_LEADERSHIP
+    if (activeFilter === 'Management') return TEAM_MANAGEMENT
+    return TEAM_MEMBERS
+  })()
 
   return (
     <main>
@@ -240,6 +341,203 @@ export default function AboutPage() {
                   </motion.li>
                 ))}
               </ul>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* Meet Our Team */}
+      <section className="py-20 md:py-28 bg-white overflow-hidden">
+        <div ref={teamRef} className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={teamInView ? { opacity: 1, y: 0 } : {}}
+            className="text-center mb-6"
+          >
+            <span className="inline-block text-xs font-label font-bold tracking-[0.2em] uppercase text-moss mb-3">
+              THE PEOPLE BEHIND THE WORK
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-charcoal">
+              Meet Our Team
+            </h2>
+            <div className="mt-4 mx-auto h-1 w-16 rounded-full bg-moss" />
+            <p className="mt-4 text-graphite max-w-2xl mx-auto">
+              Three generations of dedicated professionals who bring passion, expertise,
+              and a family-first approach to every project.
+            </p>
+          </motion.div>
+
+          {/* Logo watermark */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={teamInView ? { opacity: 0.04, scale: 1 } : {}}
+            transition={{ duration: 1 }}
+            className="absolute left-1/2 -translate-x-1/2 pointer-events-none w-[500px] h-[300px] -mt-8"
+          >
+            <Image
+              src="/images/mcadam-logo.png"
+              alt=""
+              fill
+              className="object-contain"
+              aria-hidden
+            />
+          </motion.div>
+
+          {/* Filter Tabs */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={teamInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.2 }}
+            className="flex justify-center gap-2 mb-12 flex-wrap"
+          >
+            {FILTER_TABS.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setActiveFilter(tab)}
+                className={`relative rounded-full px-5 py-2 text-sm font-label font-semibold transition-all duration-300 cursor-pointer ${
+                  activeFilter === tab
+                    ? 'text-white'
+                    : 'text-graphite hover:text-charcoal bg-gray-100 hover:bg-gray-200'
+                }`}
+              >
+                {activeFilter === tab && (
+                  <motion.div
+                    layoutId="teamFilter"
+                    className="absolute inset-0 bg-forest rounded-full"
+                    transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-10">{tab}</span>
+              </button>
+            ))}
+          </motion.div>
+
+          {/* Team Grid */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeFilter}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -20 }}
+              transition={{ duration: 0.3 }}
+              className={`grid gap-6 ${
+                activeFilter === 'Leadership'
+                  ? 'grid-cols-1 sm:grid-cols-3 max-w-4xl mx-auto'
+                  : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'
+              }`}
+            >
+              {filteredTeam.map((member, i) => (
+                <TeamCard key={member.name} member={member} index={i} inView={teamInView} />
+              ))}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </section>
+
+      {/* YouTube Video Section */}
+      <section className="py-20 md:py-28 bg-[#1a3c0a] relative overflow-hidden">
+        <motion.div
+          animate={{ rotate: 360 }}
+          transition={{ duration: 80, repeat: Infinity, ease: 'linear' }}
+          className="absolute -left-32 -top-32 h-96 w-96 rounded-full border border-white/5"
+        />
+        <motion.div
+          animate={{ rotate: -360 }}
+          transition={{ duration: 100, repeat: Infinity, ease: 'linear' }}
+          className="absolute -right-20 -bottom-20 h-72 w-72 rounded-full border border-white/5"
+        />
+        <div ref={videoRef} className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <motion.div
+              initial={{ opacity: 0, x: -40 }}
+              animate={videoInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.7 }}
+            >
+              <div className="flex items-center gap-4 mb-6">
+                <Image
+                  src="/images/mcadam-logo.png"
+                  alt="McAdam Logo"
+                  width={60}
+                  height={40}
+                  className="brightness-0 invert opacity-60"
+                />
+                <div className="h-8 w-px bg-white/20" />
+                <span className="text-xs font-label font-bold tracking-[0.2em] uppercase text-[#c5a55a]">
+                  SEE US IN ACTION
+                </span>
+              </div>
+              <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-4">
+                A Walk Through{' '}
+                <span className="text-[#c5a55a]">Downtown Oak Park</span>
+              </h2>
+              <motion.div
+                initial={{ width: 0 }}
+                animate={videoInView ? { width: 64 } : {}}
+                transition={{ delay: 0.3, duration: 0.5 }}
+                className="h-1 rounded-full bg-[#c5a55a] mb-6"
+              />
+              <p className="text-white/70 leading-relaxed mb-4">
+                Take a stroll through one of our signature projects in Downtown Oak Park.
+                This video showcases the landscape design and maintenance work we do for
+                the Oak Park merchants association in their central business district.
+              </p>
+              <p className="text-white/50 leading-relaxed text-sm">
+                Featured on McAdam Landscaping TV — demonstrating our commitment to
+                creating beautiful, thriving outdoor spaces for commercial communities.
+              </p>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 40, scale: 0.95 }}
+              animate={videoInView ? { opacity: 1, x: 0, scale: 1 } : {}}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="relative"
+            >
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-white/10 aspect-video">
+                {!videoPlaying ? (
+                  <div className="relative w-full h-full bg-black">
+                    <Image
+                      src="/images/about/about-banner.jpg"
+                      alt="Video thumbnail"
+                      fill
+                      className="object-cover opacity-60"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <motion.button
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.95 }}
+                        onClick={() => setVideoPlaying(true)}
+                        className="relative cursor-pointer"
+                      >
+                        <motion.div
+                          animate={{ scale: [1, 1.3, 1] }}
+                          transition={{ duration: 2, repeat: Infinity }}
+                          className="absolute inset-0 rounded-full bg-white/20"
+                        />
+                        <div className="relative flex items-center justify-center w-20 h-20 rounded-full bg-white/90 backdrop-blur-sm shadow-xl">
+                          <Play className="h-8 w-8 text-forest ml-1" fill="currentColor" />
+                        </div>
+                      </motion.button>
+                    </div>
+                    <div className="absolute bottom-4 left-4 right-4 flex items-center gap-3">
+                      <div className="flex items-center gap-2 bg-black/60 backdrop-blur-sm rounded-lg px-3 py-1.5">
+                        <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                        <span className="text-white text-xs font-label font-medium">McAdam Landscaping TV</span>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <iframe
+                    src="https://www.youtube.com/embed/t6J8k1xg0BI?autoplay=1&rel=0"
+                    title="McAdam Landscaping TV: A Walk In Downtown Oak Park"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="absolute inset-0 w-full h-full"
+                  />
+                )}
+              </div>
+              {/* Decorative glow */}
+              <div className="absolute -inset-4 rounded-3xl bg-[#c5a55a]/10 -z-10 blur-xl" />
             </motion.div>
           </div>
         </div>

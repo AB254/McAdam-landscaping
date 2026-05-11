@@ -35,7 +35,19 @@ export default function ServiceAreasSection() {
   useEffect(() => {
     fetch('/api/sections/service-areas')
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d) setData({ ...DEFAULT_DATA, ...d }) })
+      .then((d) => {
+        if (d) {
+          const section = d.section || {}
+          const areas = d.areas
+            ? d.areas.map((a: any) => (typeof a === 'string' ? a : a.name))
+            : DEFAULT_AREAS
+          setData({
+            ...DEFAULT_DATA,
+            ...section,
+            areas,
+          })
+        }
+      })
       .catch(() => {})
   }, [])
 
@@ -63,7 +75,7 @@ export default function ServiceAreasSection() {
         <div className="mt-12 flex flex-wrap justify-center gap-3">
           {data.areas.map((area, i) => (
             <motion.span
-              key={area}
+              key={`${area}-${i}`}
               initial={{ opacity: 0, scale: 0.85 }}
               animate={inView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.35, delay: i * 0.05 }}

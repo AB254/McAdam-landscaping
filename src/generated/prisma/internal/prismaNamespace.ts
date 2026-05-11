@@ -404,7 +404,10 @@ export const ModelName = {
   NewsletterSubscriber: 'NewsletterSubscriber',
   MediaFile: 'MediaFile',
   SeoSettings: 'SeoSettings',
-  GeneralSettings: 'GeneralSettings'
+  GeneralSettings: 'GeneralSettings',
+  CareerApplication: 'CareerApplication',
+  NewsPost: 'NewsPost',
+  NewsComment: 'NewsComment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -420,7 +423,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "admin" | "heroSection" | "socialProofBar" | "statItem" | "service" | "aboutSection" | "project" | "testimonial" | "gardenCenterSection" | "serviceArea" | "serviceAreaSection" | "ctaBanner" | "contactInfo" | "footerContent" | "navMenu" | "contactSubmission" | "blogPost" | "newsletterSubscriber" | "mediaFile" | "seoSettings" | "generalSettings"
+    modelProps: "admin" | "heroSection" | "socialProofBar" | "statItem" | "service" | "aboutSection" | "project" | "testimonial" | "gardenCenterSection" | "serviceArea" | "serviceAreaSection" | "ctaBanner" | "contactInfo" | "footerContent" | "navMenu" | "contactSubmission" | "blogPost" | "newsletterSubscriber" | "mediaFile" | "seoSettings" | "generalSettings" | "careerApplication" | "newsPost" | "newsComment"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1978,6 +1981,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CareerApplication: {
+      payload: Prisma.$CareerApplicationPayload<ExtArgs>
+      fields: Prisma.CareerApplicationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CareerApplicationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerApplicationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CareerApplicationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerApplicationPayload>
+        }
+        findFirst: {
+          args: Prisma.CareerApplicationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerApplicationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CareerApplicationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerApplicationPayload>
+        }
+        findMany: {
+          args: Prisma.CareerApplicationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerApplicationPayload>[]
+        }
+        create: {
+          args: Prisma.CareerApplicationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerApplicationPayload>
+        }
+        createMany: {
+          args: Prisma.CareerApplicationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CareerApplicationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerApplicationPayload>[]
+        }
+        delete: {
+          args: Prisma.CareerApplicationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerApplicationPayload>
+        }
+        update: {
+          args: Prisma.CareerApplicationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerApplicationPayload>
+        }
+        deleteMany: {
+          args: Prisma.CareerApplicationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CareerApplicationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CareerApplicationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerApplicationPayload>[]
+        }
+        upsert: {
+          args: Prisma.CareerApplicationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CareerApplicationPayload>
+        }
+        aggregate: {
+          args: Prisma.CareerApplicationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCareerApplication>
+        }
+        groupBy: {
+          args: Prisma.CareerApplicationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerApplicationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CareerApplicationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CareerApplicationCountAggregateOutputType> | number
+        }
+      }
+    }
+    NewsPost: {
+      payload: Prisma.$NewsPostPayload<ExtArgs>
+      fields: Prisma.NewsPostFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NewsPostFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NewsPostFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>
+        }
+        findFirst: {
+          args: Prisma.NewsPostFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NewsPostFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>
+        }
+        findMany: {
+          args: Prisma.NewsPostFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>[]
+        }
+        create: {
+          args: Prisma.NewsPostCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>
+        }
+        createMany: {
+          args: Prisma.NewsPostCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NewsPostCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>[]
+        }
+        delete: {
+          args: Prisma.NewsPostDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>
+        }
+        update: {
+          args: Prisma.NewsPostUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>
+        }
+        deleteMany: {
+          args: Prisma.NewsPostDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NewsPostUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NewsPostUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>[]
+        }
+        upsert: {
+          args: Prisma.NewsPostUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsPostPayload>
+        }
+        aggregate: {
+          args: Prisma.NewsPostAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNewsPost>
+        }
+        groupBy: {
+          args: Prisma.NewsPostGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsPostGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NewsPostCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsPostCountAggregateOutputType> | number
+        }
+      }
+    }
+    NewsComment: {
+      payload: Prisma.$NewsCommentPayload<ExtArgs>
+      fields: Prisma.NewsCommentFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NewsCommentFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsCommentPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NewsCommentFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsCommentPayload>
+        }
+        findFirst: {
+          args: Prisma.NewsCommentFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsCommentPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NewsCommentFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsCommentPayload>
+        }
+        findMany: {
+          args: Prisma.NewsCommentFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsCommentPayload>[]
+        }
+        create: {
+          args: Prisma.NewsCommentCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsCommentPayload>
+        }
+        createMany: {
+          args: Prisma.NewsCommentCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NewsCommentCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsCommentPayload>[]
+        }
+        delete: {
+          args: Prisma.NewsCommentDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsCommentPayload>
+        }
+        update: {
+          args: Prisma.NewsCommentUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsCommentPayload>
+        }
+        deleteMany: {
+          args: Prisma.NewsCommentDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NewsCommentUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NewsCommentUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsCommentPayload>[]
+        }
+        upsert: {
+          args: Prisma.NewsCommentUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NewsCommentPayload>
+        }
+        aggregate: {
+          args: Prisma.NewsCommentAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNewsComment>
+        }
+        groupBy: {
+          args: Prisma.NewsCommentGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsCommentGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NewsCommentCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NewsCommentCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -2325,6 +2550,64 @@ export const GeneralSettingsScalarFieldEnum = {
 export type GeneralSettingsScalarFieldEnum = (typeof GeneralSettingsScalarFieldEnum)[keyof typeof GeneralSettingsScalarFieldEnum]
 
 
+export const CareerApplicationScalarFieldEnum = {
+  id: 'id',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  email: 'email',
+  phone: 'phone',
+  address: 'address',
+  city: 'city',
+  state: 'state',
+  zipCode: 'zipCode',
+  departments: 'departments',
+  hasDriversLicense: 'hasDriversLicense',
+  hasCDL: 'hasCDL',
+  liftCapacity: 'liftCapacity',
+  languages: 'languages',
+  previousExperience: 'previousExperience',
+  otherSkills: 'otherSkills',
+  availability: 'availability',
+  resumeUrl: 'resumeUrl',
+  status: 'status',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerApplicationScalarFieldEnum = (typeof CareerApplicationScalarFieldEnum)[keyof typeof CareerApplicationScalarFieldEnum]
+
+
+export const NewsPostScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  slug: 'slug',
+  excerpt: 'excerpt',
+  content: 'content',
+  coverImage: 'coverImage',
+  author: 'author',
+  isPublished: 'isPublished',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NewsPostScalarFieldEnum = (typeof NewsPostScalarFieldEnum)[keyof typeof NewsPostScalarFieldEnum]
+
+
+export const NewsCommentScalarFieldEnum = {
+  id: 'id',
+  postId: 'postId',
+  name: 'name',
+  email: 'email',
+  content: 'content',
+  isApproved: 'isApproved',
+  createdAt: 'createdAt'
+} as const
+
+export type NewsCommentScalarFieldEnum = (typeof NewsCommentScalarFieldEnum)[keyof typeof NewsCommentScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -2586,6 +2869,9 @@ export type GlobalOmitConfig = {
   mediaFile?: Prisma.MediaFileOmit
   seoSettings?: Prisma.SeoSettingsOmit
   generalSettings?: Prisma.GeneralSettingsOmit
+  careerApplication?: Prisma.CareerApplicationOmit
+  newsPost?: Prisma.NewsPostOmit
+  newsComment?: Prisma.NewsCommentOmit
 }
 
 /* Types for Logging */

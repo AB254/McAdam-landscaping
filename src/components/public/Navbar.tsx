@@ -2,8 +2,9 @@
 
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Leaf, Phone, Menu, X } from 'lucide-react'
+import { Phone, Menu, X } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 
 const DEFAULT_NAV_LINKS = [
@@ -12,6 +13,7 @@ const DEFAULT_NAV_LINKS = [
   { label: 'Services', href: '/services' },
   { label: 'Portfolio', href: '/portfolio' },
   { label: 'Garden Center', href: '/garden-center' },
+  { label: 'News', href: '/news' },
   { label: 'Contact', href: '/contact' },
 ]
 
@@ -64,19 +66,17 @@ export default function Navbar() {
         <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-20 items-center justify-between">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 group">
-              <Leaf
-                className={`h-7 w-7 transition-colors ${
-                  showSolid ? 'text-forest' : 'text-sage'
-                } group-hover:text-moss`}
-              />
-              <span
-                className={`font-display text-2xl font-bold tracking-tight transition-colors ${
-                  showSolid ? 'text-forest' : 'text-white'
+            <Link href="/" className="flex items-center group">
+              <Image
+                src="/images/mcadam-logo.png"
+                alt="McAdam Landscape Professionals"
+                width={180}
+                height={60}
+                className={`h-12 w-auto transition-all duration-300 ${
+                  showSolid ? '' : 'brightness-0 invert'
                 }`}
-              >
-                McAdam
-              </span>
+                priority
+              />
             </Link>
 
             {/* Desktop Links */}

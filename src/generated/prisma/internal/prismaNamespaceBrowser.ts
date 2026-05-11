@@ -71,7 +71,10 @@ export const ModelName = {
   NewsletterSubscriber: 'NewsletterSubscriber',
   MediaFile: 'MediaFile',
   SeoSettings: 'SeoSettings',
-  GeneralSettings: 'GeneralSettings'
+  GeneralSettings: 'GeneralSettings',
+  CareerApplication: 'CareerApplication',
+  NewsPost: 'NewsPost',
+  NewsComment: 'NewsComment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -396,6 +399,64 @@ export const GeneralSettingsScalarFieldEnum = {
 } as const
 
 export type GeneralSettingsScalarFieldEnum = (typeof GeneralSettingsScalarFieldEnum)[keyof typeof GeneralSettingsScalarFieldEnum]
+
+
+export const CareerApplicationScalarFieldEnum = {
+  id: 'id',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  email: 'email',
+  phone: 'phone',
+  address: 'address',
+  city: 'city',
+  state: 'state',
+  zipCode: 'zipCode',
+  departments: 'departments',
+  hasDriversLicense: 'hasDriversLicense',
+  hasCDL: 'hasCDL',
+  liftCapacity: 'liftCapacity',
+  languages: 'languages',
+  previousExperience: 'previousExperience',
+  otherSkills: 'otherSkills',
+  availability: 'availability',
+  resumeUrl: 'resumeUrl',
+  status: 'status',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CareerApplicationScalarFieldEnum = (typeof CareerApplicationScalarFieldEnum)[keyof typeof CareerApplicationScalarFieldEnum]
+
+
+export const NewsPostScalarFieldEnum = {
+  id: 'id',
+  title: 'title',
+  slug: 'slug',
+  excerpt: 'excerpt',
+  content: 'content',
+  coverImage: 'coverImage',
+  author: 'author',
+  isPublished: 'isPublished',
+  publishedAt: 'publishedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type NewsPostScalarFieldEnum = (typeof NewsPostScalarFieldEnum)[keyof typeof NewsPostScalarFieldEnum]
+
+
+export const NewsCommentScalarFieldEnum = {
+  id: 'id',
+  postId: 'postId',
+  name: 'name',
+  email: 'email',
+  content: 'content',
+  isApproved: 'isApproved',
+  createdAt: 'createdAt'
+} as const
+
+export type NewsCommentScalarFieldEnum = (typeof NewsCommentScalarFieldEnum)[keyof typeof NewsCommentScalarFieldEnum]
 
 
 export const SortOrder = {

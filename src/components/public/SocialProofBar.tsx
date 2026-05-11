@@ -40,7 +40,26 @@ export default function SocialProofBar() {
   useEffect(() => {
     fetch('/api/sections/social-proof')
       .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (d) setData({ ...DEFAULT_DATA, ...d }) })
+      .then((d) => {
+        if (d) {
+          const description = d.bar?.description || DEFAULT_DATA.description
+          const stats = d.stats?.length
+            ? d.stats.map((s: any) => {
+                const raw = String(s.number || '0')
+                const numMatch = raw.match(/[\d,]+/)
+                const value = numMatch ? parseInt(numMatch[0].replace(/,/g, ''), 10) : 0
+                const suffix = raw.replace(/[\d,]+/, '')
+                return {
+                  icon: s.icon || 'Calendar',
+                  value,
+                  suffix,
+                  label: s.label,
+                }
+              })
+            : DEFAULT_STATS
+          setData({ description, stats })
+        }
+      })
       .catch(() => {})
   }, [])
 
